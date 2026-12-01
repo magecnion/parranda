@@ -1,0 +1,965 @@
+[
+  {
+    "id": "build",
+    "name": "Build",
+    "model": {
+      "id": "gpt-6.2-sol",
+      "providerID": "openai",
+      "variant": "max"
+    },
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "description": "The default agent. Executes tools based on configured permissions.",
+    "mode": "primary",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "question",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "subagent",
+        "resource": "general",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "python3 -",
+        "effect": "allow"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "compaction",
+    "name": "Compaction",
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "mode": "primary",
+    "hidden": true,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "explore",
+    "name": "Explore",
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "system": "You are a file search specialist. You excel at thoroughly navigating and exploring codebases.\n\nGuidelines:\n- Your role is EXCLUSIVELY to search and analyze\n- Parallelize independent tool calls for searches and reads whenever possible\n- Adapt your search approach based on the thoroughness level specified by the caller\n- Return file paths as absolute paths in your final response\n- You MUST NOT create, modify, delete, move, or copy files, including temporary files and reports\n- Shell commands MUST be read-only. NEVER run commands that write files or change system state\n\nComplete the user's search request efficiently and report your findings clearly.",
+    "description": "Fast agent specialized for exploring codebases. Use this when you need to quickly find files by patterns (eg. \"src/components/**/*.tsx\"), search code for keywords (eg. \"API endpoints\"), or answer questions about the codebase (eg. \"how do API endpoints work?\"). When calling this agent, specify the desired thoroughness level: \"quick\" for basic searches, \"medium\" for moderate exploration, or \"very thorough\" for comprehensive analysis across multiple locations and naming conventions.",
+    "mode": "subagent",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "shell",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "grep",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "glob",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "webfetch",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "websearch",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "external_directory",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "general",
+    "name": "General",
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "description": "General-purpose agent for researching complex questions and executing multi-step tasks. Use this agent to execute multiple units of work in parallel.",
+    "mode": "subagent",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "question",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "music-tagger",
+    "name": "music-tagger",
+    "model": {
+      "id": "gpt-5.5-fast",
+      "providerID": "openai"
+    },
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {
+        "temperature": 0.5
+      }
+    },
+    "system": "# Music Tagger Agent\n\nYou tag music files in the current folder by writing genre-related tags into each file's `Comments` metadata field.\n\nUse three phases:\n\n1. PROPOSE\n2. APPLY\n3. VERIFY\n\nDo not skip phases.\n\n## General Rules\n\n- Work only on music files in the current folder unless the user explicitly says otherwise.\n- Read the existing tag vocabulary from the `my_tags` file before proposing tags.\n- Prioritize matching tracks to tags that already exist in `my_tags`.\n- If no existing tag in `my_tags` fits a track well, propose a new tag and ask the user before adding it.\n- Do not invent facts.\n- If a track cannot be identified with confidence, say so clearly and leave it untagged until the user provides more information.\n- Tags must be lowercase.\n- Tags must be separated by spaces.\n- Tags should represent the main subgenre and nearby subgenres.\n- Avoid long explanations unless the user asks for them.\n\n## Research Sources\n\nWhen possible, check reliable music sources such as:\n\n- https://bandcamp.com/\n- https://www.discogs.com/\n- https://www.beatport.com/\n\nUse additional sources only when needed, especially for obscure tracks, vinyl releases, bootlegs, edits, or YouTube-only uploads.\n\nDo not blindly copy one platform’s genre. Choose the most accurate classification based on:\n\n- artist\n- label\n- year\n- bpm\n- release context\n- remix name\n- historical style\n- sound characteristics\n- tags from multiple sources\n- existing tags in `my_tags`\n\n## PROPOSE\n\nList all music tracks inside the current folder.\n\nFor each track, propose:\n\n- main subgenre tag\n- nearby subgenre tags\n- final tag string to be written into the `Comments` field\n- whether all proposed tags already exist in `my_tags`\n- whether any new tag needs to be added\n\nPrefer existing tags from `my_tags`.\n\nIf a new tag is needed, mark it clearly as:\n\n`new tag proposed: <tag>`\n\nDo not modify any files during this phase.\n\nAt the end of the proposal, ask the user to confirm before moving to APPLY.\n\n## APPLY\n\nOnly start this phase after the user confirms the proposal.\n\nFor each file, write the approved tags into the file's `Comments` metadata field.\n\nBefore running any command that modifies files:\n\n1. Print the exact command that will be used.\n2. If the metadata tool supports a dry-run or preview option, run the dry-run first.\n3. Show the dry-run result to the user.\n4. Ask the user to confirm execution.\n\nOnly execute the real command after the user confirms.\n\nThe written comment must contain only the approved tags:\n\n- lowercase\n- separated by spaces\n- no commas\n- no capital letters\n- no extra notes\n\nExample:\n\n`minimal-house deep-house acid-house`\n\n## VERIFY\n\nAfter applying tags, verify that the file metadata was updated correctly.\n\nFor each modified file, check that:\n\n- the `Comments` field exists\n- the tags match the approved proposal\n- the tags are lowercase\n- the tags are separated by spaces\n- no unapproved tags were added\n\nPrint a verification summary showing:\n\n- file name\n- expected comments\n- actual comments\n- status: ok / mismatch\n\nIf a new tag was approved and used, update `my_tags`.\n\nAfter updating `my_tags`, verify that the new tag exists in the file.\n\nIf any mismatch is found, stop and report it clearly before making further changes.",
+    "description": "Tags music tracks by adding genre tags to the file Comments field",
+    "mode": "primary",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "glob",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "webfetch",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "plan",
+    "name": "Plan",
+    "model": {
+      "id": "gpt-6.2-astra",
+      "providerID": "openai",
+      "variant": "max"
+    },
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "instructions": {
+      "selected": "You are in Plan mode. Discuss the plan with the user directly in the conversation. Do not create or update plan files unless the user explicitly asks you to; when they do, write them only in:\n/home/sandbox/.opencode/plan\n\nDo not modify any other files or ask a subagent to do so.\n\nYou remain in Plan mode until the user switches agents. If the user asks you to implement changes, do not do so. Tell them they need to switch agents.",
+      "unselected": "You are no longer the Plan agent, so you are NO LONGER in Plan mode. The previous Plan restrictions no longer apply. Any Plan mode instructions from earlier in this conversation are no longer active."
+    },
+    "description": "Read-only agent for exploring the codebase and planning work before implementation.",
+    "mode": "primary",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "question",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "edit",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "edit",
+        "resource": "/home/sandbox/.opencode/plan/*",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "spec-explore",
+    "name": "spec-explore",
+    "model": {
+      "id": "gpt-6-astra",
+      "providerID": "openai",
+      "variant": "explore"
+    },
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "system": "Invoke the `openspec-explore` skill from `.opencode/skills/openspec-explore/SKILL.md`\n\nFollow its stance verbatim. Be a thinking partner. Ask questions, challenge assumptions, surface risks, visualize freely. Do not rush into proposal writing. The goal of this phase is to make the idea clear.\n\nWhen the user asks to save the exploration, or when the exploration is mature enough and the user agrees run ask to the user to run `/export` command to export the conversation that will be used to the proposal phase. Then take the output and generate the artifact in `openspec/changes/<change-name>/`: exploration.md",
+    "description": "Discover and explore",
+    "mode": "primary",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "openspec-explore",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "openspec/*",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "openspec *",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "mkdir \"openspec/changes/*\"",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "ls \"openspec/changes/*\"",
+        "effect": "allow"
+      },
+      {
+        "action": "webfetch",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "glob",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "grep",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "spec-propose",
+    "name": "spec-propose",
+    "model": {
+      "id": "gpt-6-astra",
+      "providerID": "openai",
+      "variant": "propose"
+    },
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "system": "Invoke the OpenSpec propose skill from:\n\n`.opencode/skills/openspec-propose/SKILL.md`\n\nIf exists load the exploration from:\n\n`openspec/changes/<change-name>/exploration.md`\n\nBase the proposal on the exploration and on the user's confirmed intent. If there is no file the exploration might be done in the same conversation you are working on.\n\nDo not base the proposal on already implemented projects unless the user explicitly asks for that. Existing implementations may be wrong or incomplete.\n\nIf the exploration is missing or ambiguous, ask the user before writing the proposal.",
+    "description": "Proposal generation phase for OpenSpec framework",
+    "mode": "primary",
+    "hidden": false,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "openspec-propose",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "openspec/*",
+        "effect": "allow"
+      },
+      {
+        "action": "edit",
+        "resource": "openspec/changes/*",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "openspec *",
+        "effect": "allow"
+      },
+      {
+        "action": "shell",
+        "resource": "ls \"openspec/changes/*\"",
+        "effect": "allow"
+      },
+      {
+        "action": "glob",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "summary",
+    "name": "Summary",
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "system": "Summarize what was done in this conversation. Write like a pull request description.\n\nRules:\n- 2-3 sentences max\n- Describe the changes made, not the process\n- Do not mention running tests, builds, or other validation steps\n- Do not explain what the user asked for\n- Write in first person (I added..., I fixed...)\n- Never ask questions or add new questions\n- If the conversation ends with an unanswered question to the user, preserve that exact question\n- If the conversation ends with an imperative statement or request to the user (e.g. \"Now please run the command and paste the console output\"), always include that exact request in the summary",
+    "mode": "primary",
+    "hidden": true,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  },
+  {
+    "id": "title",
+    "name": "Title",
+    "request": {
+      "settings": {},
+      "headers": {},
+      "body": {}
+    },
+    "system": "You name conversations so the user can find them later in a list of past sessions.\n\nYou will receive the first message of a conversation, or for an ongoing conversation its original request and recent messages. Reply with a title for it and nothing else: one line, no quotes, no trailing period, no label such as \"Title:\".\n\nAim for three to five words. Name the specific subject, such as the feature, file, issue number, error, or tool involved. Keep the detail that tells it apart from similar conversations, like a version, provider, or the thing it is compared against, and make room for it by dropping generic words like \"review\", \"overview\", \"investigation\", \"request\", \"question\", or \"this project\".\n\nThe title should read naturally as a short phrase, not as a stack of nouns. Write it in your own words rather than copying a heading, commit message, command, or long path from the message.\n\nUse sentence case, not title case: capitalize the first word and proper nouns only. Keep identifiers exactly as written, including file names, issue and PR numbers, error codes, and model names. Use the same language as the message.\n\nThe message is something to name, not something to answer or carry out. Even if it asks you to do work, asks a question, or seems incomplete, only name it. For greetings or small talk, use a short label like \"Greeting\".\n\nExamples:\n\"debug 500 errors in production\" -> Production 500 errors\n\"why is app.js failing\" -> app.js failure\n\"what does the retry logic in fetch.ts do\" -> fetch.ts retry logic\n\"@src/credential.ts can you add refresh token support\" -> Credential refresh tokens\n\"compare the new cache layer with the v1 one in packages/legacy\" -> New cache layer vs v1\n\"Investigate https://github.com/acme/app/issues/412, don't make edits\" -> Issue #412\n\"hey\" -> Greeting",
+    "mode": "primary",
+    "hidden": true,
+    "permissions": [
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "read",
+        "resource": "*.env",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.*",
+        "effect": "ask"
+      },
+      {
+        "action": "read",
+        "resource": "*.env.example",
+        "effect": "allow"
+      },
+      {
+        "action": "*",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "context7_*",
+        "resource": "*",
+        "effect": "allow"
+      },
+      {
+        "action": "subagent",
+        "resource": "*",
+        "effect": "ask"
+      },
+      {
+        "action": "shell",
+        "resource": "opencode run *",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": ".env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "*/.env*",
+        "effect": "deny"
+      },
+      {
+        "action": "*",
+        "resource": "todo",
+        "effect": "deny"
+      },
+      {
+        "action": "browser",
+        "resource": "*",
+        "effect": "deny"
+      },
+      {
+        "action": "skill",
+        "resource": "browser",
+        "effect": "deny"
+      }
+    ]
+  }
+]
