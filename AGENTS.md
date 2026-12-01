@@ -1,13 +1,5 @@
-Project for running agents in isolation mode. When executing sandboxed environment followings folders are binded:
+# Parranda
 
-- ./agents
-- ./commands
-- ./plugings
-- ./skills
-
-Sanboxed environments configuration and setup:
-
-- Currently only sandbox/bwrap is used
-- sandbox/docker is legacy so ignore this configuration
-- for fully details about sandboxed environment look at the script wrapped/run.sh script
-- wrapped/AGENTS.md and wrapped/opencode.jsonc are files for the config root sandboxed environment shared by all the agents
+- **Runtime:** When launched by Parranda, OpenCode runs in Bubblewrap with `HOME=/home/sandbox` and `$PROJECT_ROOT` pointing to the mounted target project.
+- **Sandbox setup:** Use `sandbox/bwrap/run-opencode.sh` for mounts and environment variables. Ignore legacy `sandbox/docker/`.
+- **Harness sources:** Shared instructions and skills are in `sandbox/common/`; OpenCode-specific files are in `sandbox/opencode/`.

@@ -47,7 +47,7 @@ Run from the project directory:
 
 ```sh
 export PARRANDA=<your-parranda-project-directory>
-make -C "$PARRANDA" run-wrapped PROJECT="$PWD"
+make -C "$PARRANDA/sandbox/bwrap" opencode PROJECT="$PWD"
 ```
 
 Standalone mode allows multiple sandboxes to run simultaneously. See [OpenCode’s background service documentation](https://opencode.ai/v2/docs/cli#background-service).
@@ -58,13 +58,15 @@ stateful data explnation as sanbxoed envinrment
 
 #### User data
 
-Sandbox data persists under `$HOME/.local/share/opencode/sandbox/home` on the host, defined by `OC_HOST_SANDBOX_HOME` in `wrapped/run.sh`. The database is stored at `$OC_HOST_SANDBOX_HOME/.local/share/opencode/opencode.db`.
+Sandbox data persists under `$HOME/.local/share/opencode/sandbox/home` on the host, defined by `OC_HOST_SANDBOX_HOME` in `sandbox/bwrap/run-opencode.sh`. The database is stored at `$OC_HOST_SANDBOX_HOME/.local/share/opencode/opencode.db`.
 
 #### Harness
 
-Skills, agents, commands, plugins, `opencode.jsonc`, and `AGENTS.md` are mounted from the host. They can be edited on the host, but not by the agent.
+Shared instructions (`AGENTS.md`) and reusable skills live in [`sandbox/common/`](sandbox/common/). OpenCode-specific files—`opencode.jsonc`, agents, commands, plugins, and scripts—live in [`sandbox/opencode/`](sandbox/opencode/). The sandbox mounts both sets of files read-only, so edit them in the host checkout.
 
-The Plan agent can only write to its designated plan directory. The project's `plans/` directory is mounted at `~/.opencode/plan` inside the sandbox, so plans are saved directly in the project.
+Configure OpenSpec separately for each project. The shared OpenSpec skills can be reused across projects.
+
+The Plan agent's edit permissions are limited to plan files. The sandbox mounts the project's `plans/` directory read-write at `~/.opencode/plan`, so plans are saved directly in the project.
 
 #### Read-only host mirror strategy
 
@@ -79,7 +81,7 @@ For example:
 ```sh
 # openFrameworks is mounted read-only at /home/sandbox/openFrameworks and exposed inside the sandbox through OF_ROOT.
 #
-make -C "$PARRANDA" run-wrapped \
+make -C "$PARRANDA/sandbox/bwrap" opencode \
   PROJECT="$PWD" \
   OPEN_FRAMEWORKS=/path/to/openFrameworks
 ```
@@ -90,7 +92,7 @@ A script in Parranda writes `permission-suggestion.json` to the working project 
 
 ### Scripts
 
-The `wrapped/scripts/` directory is mounted inside the sandbox and added to `PATH`. Any executable script placed there is available by name from any directory in the sandbox terminal.
+The `opencode/scripts/` directory is mounted inside the sandbox and added to `PATH`. Any executable script placed there is available by name from any directory in the sandbox terminal.
 
 **opencode-usage**
 
