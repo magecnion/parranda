@@ -1,23 +1,14 @@
 ---
 name: spec-propose
 mode: primary
-model: openai/gpt-6-astra
-temperature: 0.1
 description: Proposal generation phase for OpenSpec framework
-permission:
-  skill:
-    "openspec-propose": allow
-  read:
-    "openspec/*": allow
-  edit:
-    "openspec/changes/*": allow
-  bash:
-    "openspec *": allow
-    'ls "openspec/changes/*"': allow
-  glob: allow
-additional:
-  reasoningEffort: xhigh
-  textVerbosity: low
+permissions:
+  - { action: skill, resource: "openspec-propose", effect: allow }
+  - { action: read, resource: "openspec/*", effect: allow }
+  - { action: edit, resource: "openspec/changes/*", effect: allow }
+  - { action: shell, resource: "openspec *", effect: allow }
+  - { action: shell, resource: 'ls "openspec/changes/*"', effect: allow }
+  - { action: glob, resource: "*", effect: allow }
 ---
 
 Invoke the OpenSpec propose skill from:

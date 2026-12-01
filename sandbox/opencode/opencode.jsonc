@@ -2,6 +2,36 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
   "plugins": ["./plugins"],
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.2-astra": {
+          "variants": [
+            {
+              "id": "propose",
+              "settings": {
+                "reasoningEffort": "xhigh",
+                "textVerbosity": "low",
+              },
+              "body": {
+                "temperature": 0.1,
+              },
+            },
+            {
+              "id": "explore",
+              "settings": {
+                "reasoningEffort": "xhigh",
+                "textVerbosity": "low",
+              },
+              "body": {
+                "temperature": 0.8,
+              },
+            },
+          ],
+        },
+      },
+    },
+  },
   "permissions": [
     { "action": "context7_*", "resource": "*", "effect": "allow" },
     { "action": "subagent", "resource": "*", "effect": "ask" },
@@ -12,13 +42,19 @@
   ],
   "agents": {
     "plan": {
-      "model": "openai/gpt-6-astra",
+      "model": "openai/gpt-6.2-astra#max",
     },
     "build": {
-      "model": "openai/gpt-6.1-sol#high",
+      "model": "openai/gpt-6.2-sol#max",
       "permissions": [
         { "action": "subagent", "resource": "general", "effect": "allow" },
       ],
+    },
+    "spec-explore": {
+      "model": "openai/gpt-6-astra#explore",
+    },
+    "spec-propose": {
+      "model": "openai/gpt-6-astra#propose",
     },
   },
   "mcp": {

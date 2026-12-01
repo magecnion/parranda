@@ -1,24 +1,16 @@
 ---
 name: spec-explore
 mode: primary
-model: openai/gpt-6-astra
-temperature: 0.8
 description: Discover and explore
-permission:
-  skill:
-    "openspec-explore": allow
-  read:
-    "openspec/*": allow
-  bash:
-    "openspec *": allow
-    'mkdir "openspec/changes/*"': allow
-    'ls "openspec/changes/*"': allow
-  webfetch: allow
-  glob: allow
-  grep: allow
-additional:
-  reasoningEffort: xhigh
-  textVerbosity: low
+permissions:
+  - { action: skill, resource: "openspec-explore", effect: allow }
+  - { action: read, resource: "openspec/*", effect: allow }
+  - { action: shell, resource: "openspec *", effect: allow }
+  - { action: shell, resource: 'mkdir "openspec/changes/*"', effect: allow }
+  - { action: shell, resource: 'ls "openspec/changes/*"', effect: allow }
+  - { action: webfetch, resource: "*", effect: allow }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
 ---
 
 Invoke the `openspec-explore` skill from `.opencode/skills/openspec-explore/SKILL.md`
