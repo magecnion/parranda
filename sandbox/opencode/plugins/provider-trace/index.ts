@@ -4,13 +4,21 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import * as zlib from "node:zlib";
 import { Plugin } from "@opencode/plugin";
+import type { SessionHooks } from "@opencode/plugin/promise/session";
+
+type TraceHook = "http.request" | "experimental.ws.handshake" | "experimental.ws.send";
+type TraceContext = Pick<
+  SessionHooks[TraceHook],
+  "sessionID" | "agent" | "model" | "kind"
+>;
+type TraceFields = Record<string, unknown>;
 
 const readableHeaders = new Set(["content-type", "content-encoding"]);
 const gunzip = promisify(zlib.gunzip);
 const decompressZstd = zlib.zstdDecompress && promisify(zlib.zstdDecompress);
-const pendingWrites = new Map();
+const pendingWrites = new Map<string, Promise<void>>();
 
-function redactHeaders(headers) {
+function redactHeaders(headers: HeadersInit) {
   return Object.fromEntries(
     Array.from(new Headers(headers), ([name, value]) => [
       name,
@@ -19,7 +27,7 @@ function redactHeaders(headers) {
   );
 }
 
-function redactURL(value) {
+function redactURL(value: string) {
   const url = new URL(value);
   const queryNames = Array.from(url.searchParams.keys());
   url.username = "";
@@ -30,13 +38,13 @@ function redactURL(value) {
   return url.href;
 }
 
-async function captureBody(request) {
+async function captureBody(request: Request) {
   if (request.body === null) return { body: null };
 
   const encoding = request.headers.get("content-encoding") || "identity";
-  const unavailable = (reason) => ({ encoding, bodyUnavailable: reason });
+  const unavailable = (reason: string) => ({ encoding, bodyUnavailable: reason });
 
-  let bytes;
+  let bytes: Buffer;
   try {
     bytes = Buffer.from(await request.clone().arrayBuffer());
   } catch {
@@ -66,13 +74,14 @@ async function captureBody(request) {
   }
 
   try {
-    return { body: JSON.parse(bytes.toString("utf8")) };
+    const body: unknown = JSON.parse(bytes.toString("utf8"));
+    return { body };
   } catch {
     return unavailable("request body is not valid JSON");
   }
 }
 
-function captureFrame(frame) {
+function captureFrame(frame: string): unknown {
   try {
     return JSON.parse(frame);
   } catch {
@@ -80,7 +89,11 @@ function captureFrame(frame) {
   }
 }
 
-async function appendTrace(directory, filename, entry) {
+async function appendTrace(
+  directory: string,
+  filename: string,
+  entry: TraceFields,
+) {
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const destination = await lstat(directory);
   if (!destination.isDirectory() || (destination.mode & 0o077) !== 0) {
@@ -130,7 +143,11 @@ export default Plugin.define({
       "provider-traces",
     );
 
-    async function record(hook, { sessionID, agent, model, kind }, capture) {
+    async function record(
+      hook: TraceHook,
+      { sessionID, agent, model, kind }: TraceContext,
+      capture: () => TraceFields | Promise<TraceFields>,
+    ) {
       try {
         const timestamp = new Date().toISOString();
         const filename = join(
@@ -158,7 +175,9 @@ export default Plugin.define({
             pendingWrites.delete(filename);
         }
       } catch (error) {
-        const code = error?.code;
+        const code = error instanceof Error && "code" in error
+          ? error.code
+          : undefined;
         const reason =
           typeof code === "string" && /^E[A-Z0-9_]+$/.test(code)
             ? ` (${code})`

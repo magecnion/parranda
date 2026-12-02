@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
-  "plugins": ["./plugins"],
   "providers": {
     "openai": {
       "models": {
@@ -42,7 +41,7 @@
   ],
   "agents": {
     "plan": {
-      "model": "openai/gpt-6.2-astra#max",
+      "model": "openai/gpt-6.2-sol",
     },
     "build": {
       "model": "openai/gpt-6.2-sol#max",

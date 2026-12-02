@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["node"],
   },
-  "include": ["permission-suggestions/**/*.ts"],
+  "include": ["permission-suggestions/**/*.ts", "provider-trace/**/*.ts"],
 }
