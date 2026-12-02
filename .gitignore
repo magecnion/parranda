@@ -8,3 +8,4 @@ sandbox/docker/opencode/node/.config/opencode/*
 !sandbox/docker/opencode/node/.config/opencode/skills/**
 sandbox/docker/claudecode/node
 audio
+.opencode/provider-traces

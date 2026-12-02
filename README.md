@@ -88,7 +88,23 @@ make -C "$PARRANDA/sandbox/bwrap" opencode \
 
 ### Plugins
 
+**permission-suggestion**
+
 A script in Parranda writes `permission-suggestion.json` to the working project directory, making its suggestions easy to copy and paste.
+
+**provider-trace**
+
+To inspect outgoing model calls, start OpenCode inside the sandbox with
+`PARRANDA_PROVIDER_TRACE=1 opencode --standalone`. The provider trace captures
+HTTP request bodies and outgoing WebSocket frames, including tool follow-ups.
+View a session's local trace with:
+
+```sh
+python3 -m json.tool --json-lines < ".opencode/provider-traces/<sessionID>.jsonl"
+```
+
+Header and URL query values are masked by default. The payload still contains
+prompts and tool results.
 
 ### Scripts
 
