@@ -8,6 +8,7 @@ SANDBOX_HOME="/home/sandbox"
 OC_HOST_HOME="$HOME/.opencode"
 OC_HOST_SANDBOX_HOME="$HOME/.local/share/opencode/sandbox/home"
 OC_HOST_USER_DATA="$OC_HOST_SANDBOX_HOME/.local/share/opencode"
+CLAUDE_HOST_CONFIG="$OC_HOST_SANDBOX_HOME/.claude"
 OC_PLAN=$PROJECT/plans
 OC_SKILLS=$PARRANDA/sandbox/common/skills
 OC_AGENTS=$PARRANDA/sandbox/opencode/agents
@@ -33,7 +34,11 @@ NPX_HOME="$NODE_HOME/bin/npx"
 CARGO_HOME="$HOME/.cargo"
 RUSTUP_HOME="$HOME/.rustup"
 
+# claude
+CLAUDE_HOME="$HOME/.local/bin/claude"
+
 mkdir -p "$OC_HOST_USER_DATA"
+mkdir -p "$CLAUDE_HOST_CONFIG"
 mkdir -p "$OC_PLAN"
 
 exec bwrap \
@@ -63,6 +68,7 @@ exec bwrap \
   --ro-bind "$PARRANDA/sandbox/opencode/scripts" "$SANDBOX_HOME/scripts" \
   \
   --bind "$OC_HOST_USER_DATA" "$SANDBOX_HOME/.local/share/opencode" \
+  --bind "$CLAUDE_HOST_CONFIG" "$SANDBOX_HOME/.claude" \
   --ro-bind "$OC_HOST_HOME/bin" "$SANDBOX_HOME/.opencode/bin" \
   \
   --ro-bind "$PARRANDA/sandbox/common/AGENTS.md" "$SANDBOX_HOME/.config/opencode/AGENTS.md" \
@@ -78,6 +84,8 @@ exec bwrap \
   --ro-bind "$PNPM_HOME" "$SANDBOX_HOME/.local/share/pnpm" \
   --ro-bind "$NODE_HOME" "$SANDBOX_HOME/.local/node" \
   \
+  --ro-bind "$CLAUDE_HOME" "$SANDBOX_HOME/.local/bin/claude" \
+  \
   "${OPEN_FRAMEWORKS_ARGS[@]}" \
   \
   --chdir "$PROJECT" \
@@ -85,7 +93,10 @@ exec bwrap \
   --setenv HOME "$SANDBOX_HOME" \
   --setenv USER sandbox \
   --setenv OF_ROOT "${OPEN_FRAMEWORKS:+$SANDBOX_HOME/openFrameworks}" \
-  --setenv PATH /usr/local/bin:/usr/bin:/bin:/home/sandbox/.cargo/bin:/home/sandbox/.local/node/bin:/home/sandbox/.local/share/pnpm:/home/sandbox/.local/share/pnpm/bin:/home/sandbox/.opencode/bin:/home/sandbox/scripts \
+  --setenv PATH /usr/local/bin:/usr/bin:/bin:/home/sandbox/.cargo/bin:/home/sandbox/.local/node/bin:/home/sandbox/.local/share/pnpm:/home/sandbox/.local/share/pnpm/bin:/home/sandbox/.opencode/bin:/home/sandbox/scripts:/home/sandbox/.local/bin \
+  \
+  --setenv CLAUDE_CONFIG_DIR "$SANDBOX_HOME/.claude" \
+  --setenv DISABLE_AUTOUPDATER 1 \
   \
   --setenv TERM "$TERM" \
   --setenv COLORTERM "$COLORTERM" \
